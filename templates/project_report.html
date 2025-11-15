@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Project Report - Events Announcement{% endblock %}
+
+{% block content %}
+<div class="project-report container py-4">
+    <div class="card p-4">
+        <h2 class="mb-3"><i class="fas fa-project-diagram"></i> Project Report</h2>
+
+        <h4>1. Synopsis</h4>
+        <p>This is a lightweight event announcement and registration web application for college events. It allows admins to create events and view registrations. Regular users can browse upcoming events and register using their details. The app is built with Flask and uses a simple SQLite database for persistence.</p>
+
+        <h4 class="mt-3">2. Tech stack</h4>
+        <ul>
+            <li>Python 3.8+ and Flask (web framework)</li>
+            <li>Flask-SQLAlchemy (ORM) with SQLite (local file database)</li>
+            <li>Bootstrap 5 (via CDN) for responsive UI</li>
+            <li>Font Awesome (via CDN) for icons</li>
+            <li>Google Fonts (Poppins) for typography</li>
+            <li>HTML/Jinja2 templates and custom CSS in <code>static/css/style.css</code></li>
+        </ul>
+
+        <h4 class="mt-3">3. Key features</h4>
+        <ul>
+            <li>Admin authentication (session-based)</li>
+            <li>Create, list and delete events</li>
+            <li>Event registration with uniqueness constraint (email per event)</li>
+            <li>Responsive UI with hero and card layout</li>
+            <li>Flash messaging for UX feedback</li>
+        </ul>
+
+        <h4 class="mt-3">4. File map & purpose</h4>
+        <ul>
+            <li><code>app.py</code> &mdash; Main Flask application, routes, models and DB init.</li>
+            <li><code>templates/base.html</code> &mdash; Base layout used by all pages (navbar, footer).</li>
+            <li><code>templates/index.html</code> &mdash; Landing page with event list and hero section.</li>
+            <li><code>templates/register.html</code> &mdash; Registration form for events.</li>
+            <li><code>templates/admin_login.html</code> &mdash; Admin login page.</li>
+            <li><code>templates/admin_dashboard.html</code> &mdash; Admin area to create and view events.</li>
+            <li><code>static/css/style.css</code> &mdash; App-specific styling (variables, responsive rules).</li>
+            <li><code>events.db</code> (generated) &mdash; SQLite database file created by the app.</li>
+        </ul>
+
+        <h4 class="mt-3">5. Requirements / dependencies</h4>
+        <p>See <code>requirements.txt</code> (Flask and Flask-SQLAlchemy). The UI uses external CDNs for Bootstrap, Font Awesome and Google Fonts; no additional install required for those.</p>
+
+        <h4 class="mt-3">6. How to run locally (Windows PowerShell)</h4>
+        <ol>
+            <li>Open PowerShell and navigate to the project folder (e.g., <code>d:\Project\python\EventsAnnouncement</code>).</li>
+            <li>Create a virtual environment and activate it (recommended):<br>
+                <code>python -m venv .venv; .\.venv\Scripts\Activate.ps1</code>
+            </li>
+            <li>Install dependencies:<br>
+                <code>pip install -r requirements.txt</code>
+            </li>
+            <li>Initialize the database and run the app (app already calls <code>db.create_all()</code> on startup):<br>
+                <code>python app.py</code>
+            </li>
+            <li>Open your browser at <code>http://127.0.0.1:5000/</code> and visit <code>/project-report</code> to view this page.</li>
+        </ol>
+
+        <h4 class="mt-3">7. Admin credentials (development)</h4>
+        <p>Default admin username/password are stored in <code>app.py</code> for convenience during development. For production, replace with a hashed password store and environment variables.</p>
+
+        <h4 class="mt-3">8. Database notes</h4>
+        <ul>
+            <li>Uses SQLite file <code>events.db</code> in the project root.</li>
+            <li>Registration enforces unique email per event via a database UniqueConstraint.</li>
+            <li>In production, migrate to PostgreSQL or MySQL for concurrency and backups.</li>
+        </ul>
+
+        <h4 class="mt-3">9. Security & deployment notes</h4>
+        <ul>
+            <li>Don't keep the secret key or admin password in source control. Use environment variables and proper secret management.</li>
+            <li>Disable debug mode and configure a production WSGI server (gunicorn/uvicorn + nginx) for deployment.</li>
+            <li>Enable HTTPS and configure proper CORS/CSRF protections if exposing publicly.</li>
+        </ul>
+
+        <h4 class="mt-3">10. Next steps / enhancements</h4>
+        <ul>
+            <li>Allow event images and improved rich descriptions (WYSIWYG or Markdown).</li>
+            <li>Export registrations as CSV from the admin panel.</li>
+            <li>Add email confirmations for registrations.</li>
+            <li>Add proper user accounts and role-based access control.</li>
+            <li>Write unit tests for routes and the registration flow.</li>
+        </ul>
+
+        <div class="mt-4 text-end">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-primary"><i class="fas fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
